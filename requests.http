@@ -1,0 +1,122 @@
+### Pruebas de biblioteca-api (extension REST Client de VS Code)
+### Ejecuta las peticiones en orden, con el servidor corriendo (npm run dev).
+### Las peticiones con "# @name" guardan su respuesta para reutilizar el id.
+
+@base = http://localhost:3000/api
+
+# ============================================================
+# LIBROS
+# ============================================================
+
+### 1. Crear libro (201)
+# @name libro1
+POST {{base}}/libros
+Content-Type: application/json
+
+{ "titulo": "El Aleph", "autor": "Jorge Luis Borges", "anio": 1949, "isbn": "ISBN-{{$timestamp}}" }
+
+### 2. Crear segundo libro (201) - se usa despues para probar DELETE
+# @name libro2
+POST {{base}}/libros
+Content-Type: application/json
+
+{ "titulo": "Pedro Paramo", "autor": "Juan Rulfo", "anio": 1955 }
+
+### 3. Listar libros (200)
+GET {{base}}/libros
+
+### 4. Filtrar libros por autor (200)
+GET {{base}}/libros?autor=Borges
+
+### 5. Obtener libro por id (200)
+GET {{base}}/libros/{{libro1.response.body.$.id}}
+
+### 6. Actualizar libro (200)
+PUT {{base}}/libros/{{libro1.response.body.$.id}}
+Content-Type: application/json
+
+{ "titulo": "El Aleph (edicion revisada)", "autor": "Jorge Luis Borges", "anio": 1952, "isbn": "{{libro1.response.body.$.isbn}}" }
+
+### 7. Error 400: falta el autor
+POST {{base}}/libros
+Content-Type: application/json
+
+{ "titulo": "Sin autor" }
+
+### 8. Error 409: ISBN duplicado (usa el ISBN del primer libro)
+POST {{base}}/libros
+Content-Type: application/json
+
+{ "titulo": "Otro", "autor": "Alguien", "isbn": "{{libro1.response.body.$.isbn}}" }
+
+### 9. Error 404: libro inexistente
+GET {{base}}/libros/9999
+
+### 10. Error 404: actualizar un libro inexistente
+PUT {{base}}/libros/9999
+Content-Type: application/json
+
+{ "titulo": "No existe", "autor": "Nadie" }
+
+# ============================================================
+# PRESTAMOS
+# ============================================================
+
+### 11. Registrar prestamo (201)
+# @name prestamo1
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{ "libro_id": {{libro1.response.body.$.id}}, "nombre_usuario": "Ana" }
+
+### 12. Comprobar que el libro quedo con disponible = 0 (200)
+GET {{base}}/libros/{{libro1.response.body.$.id}}
+
+### 13. Error 409: prestar un libro no disponible
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{ "libro_id": {{libro1.response.body.$.id}}, "nombre_usuario": "Luis" }
+
+### 14. Error 400: prestamo sin nombre_usuario
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{ "libro_id": {{libro1.response.body.$.id}} }
+
+### 15. Error 404: prestamo de un libro inexistente
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{ "libro_id": 9999, "nombre_usuario": "Ana" }
+
+### 16. Listar prestamos (200)
+GET {{base}}/prestamos
+
+### 17. Devolver prestamo (200)
+PUT {{base}}/prestamos/{{prestamo1.response.body.$.id}}/devolver
+
+### 18. Comprobar que el libro volvio a disponible = 1 (200)
+GET {{base}}/libros/{{libro1.response.body.$.id}}
+
+### 19. Error 409: devolver un prestamo que ya fue devuelto
+PUT {{base}}/prestamos/{{prestamo1.response.body.$.id}}/devolver
+
+### 20. Error 404: devolver un prestamo inexistente
+PUT {{base}}/prestamos/9999/devolver
+
+# ============================================================
+# ELIMINAR Y RUTAS
+# ============================================================
+
+### 21. Error 409: eliminar un libro que tiene prestamos registrados
+DELETE {{base}}/libros/{{libro1.response.body.$.id}}
+
+### 22. Eliminar libro (204)
+DELETE {{base}}/libros/{{libro2.response.body.$.id}}
+
+### 23. Error 404: eliminar un libro inexistente
+DELETE {{base}}/libros/9999
+
+### 24. Error 404: ruta no encontrada
+GET {{base}}/no-existe
