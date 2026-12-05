@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "7a44566d-c083-483f-baa8-238d2e50b080",
+    "_postman_id": "c3a98570-4775-4222-a291-fd076270e798",
     "name": "Biblioteca API",
     "description": "Pruebas de todos los endpoints de biblioteca-api (libros y prestamos), con casos de exito y de error. Ejecutar en orden con el Collection Runner y el servidor corriendo (npm run dev).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -543,7 +543,7 @@
                   "pm.test(\"Responde JSON con el mensaje de error\", () => {",
                   "  const body = pm.response.json();",
                   "  pm.expect(body).to.have.property(\"error\");",
-                  "  pm.expect(body.error).to.eql(\"El libro no esta disponible\");",
+                  "  pm.expect(body.error).to.eql(\"libro no disponible\");",
                   "});"
                 ]
               }
@@ -635,7 +635,7 @@
                   "pm.test(\"Responde JSON con el mensaje de error\", () => {",
                   "  const body = pm.response.json();",
                   "  pm.expect(body).to.have.property(\"error\");",
-                  "  pm.expect(body.error).to.eql(\"Libro no encontrado\");",
+                  "  pm.expect(body.error).to.eql(\"libro no encontrado\");",
                   "});"
                 ]
               }

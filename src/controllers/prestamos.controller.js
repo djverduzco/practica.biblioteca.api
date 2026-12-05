@@ -14,10 +14,10 @@ exports.crear = (req, res) => {
 
   // TODO 2: el libro debe existir
   const libro = Libro.porId(libro_id);
-  if (!libro) throw new HttpError(404, 'Libro no encontrado');
+  if (!libro) throw new HttpError(404, 'libro no encontrado');
 
   // TODO 3: el libro debe estar disponible
-  if (libro.disponible === 0) throw new HttpError(409, 'El libro no esta disponible');
+  if (libro.disponible === 0) throw new HttpError(409, 'libro no disponible');
 
   // TODO 4: registra el prestamo (transaccion: inserta y marca el libro como no disponible)
   res.status(201).json(Prestamo.prestar(libro.id, nombre_usuario));
