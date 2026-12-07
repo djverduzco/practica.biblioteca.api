@@ -19,7 +19,7 @@ Todos los errores se devuelven en formato JSON.
 | SQLite (better-sqlite3) | Base de datos |
 | dotenv | Variables de entorno |
 | nodemon | Reinicio automático en desarrollo |
-| Postman / REST Client | Pruebas de los endpoints |
+| Postman | Pruebas de los endpoints |
 
 ## Estructura del proyecto
 
@@ -35,7 +35,6 @@ practica.biblioteca.api/
 │   ├── middlewares/           # logger.js y errorHandler.js
 │   └── utils/httpError.js     # Error con código de estado HTTP
 ├── postman/                   # Colección de Postman
-├── requests.http              # Pruebas para REST Client (VS Code)
 ├── .env.example
 └── package.json
 ```
@@ -191,10 +190,9 @@ Todos los errores responden con el mismo formato:
 
 ## Pruebas
 
-Con el servidor corriendo (`npm run dev`), hay dos formas de probar la API:
+Con el servidor corriendo (`npm run dev`), la API se prueba con Postman:
 
-- **Postman:** importa `postman/biblioteca-api.postman_collection.json` y ejecútala con **Run collection**. Son 24 peticiones con validaciones automáticas, entre ellas 13 casos de error.
-- **REST Client (VS Code):** abre `requests.http` y ejecuta las peticiones en orden con **Send Request**.
+- Importa `postman/biblioteca-api.postman_collection.json` y ejecútala con **Run collection**. Son 24 peticiones con validaciones automáticas, entre ellas 12 casos de error.
 
 ## Autor
 
